@@ -153,6 +153,10 @@ class Score:
         self.rect.center = (100, HEIGHT - 50)
 
     def update(self,screen: pg.Surface):
+        """
+        現在のスコアを表示する
+        引数 screen：画面Surface
+        """
         self.img = self.font.render(f"Score: {self.score}", True, (0, 0, 255))
         screen.blit(self.img,self.rect)
 
