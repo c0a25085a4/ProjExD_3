@@ -7,7 +7,7 @@ import pygame as pg
 
 WIDTH = 1100  # ゲームウィンドウの幅
 HEIGHT = 650  # ゲームウィンドウの高さ
-NUM_OF_BOMBS = 5  # 爆弾の数
+NUM_OF_BOMBS = 5
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -141,6 +141,22 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    """
+        スコアに関するクラス
+    """
+    def __init__(self,score:int=0):
+        self.score = score
+        self.font = pg.font.Font(None,50)
+        self.img = self.font.render(f"Score: {self.score}", 0, (0, 0, 255))
+        self.rect = self.img.get_rect()
+        self.rect.center = (100, HEIGHT - 50)
+
+    def update(self,screen: pg.Surface):
+        self.img = self.font.render(f"Score: {self.score}", True, (0, 0, 255))
+        screen.blit(self.img,self.rect)
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -151,6 +167,7 @@ def main():
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
+    score = Score(0)
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -180,6 +197,7 @@ def main():
                     beam = None
                     bombs[i] = None
                     bird.change_img(6, screen)
+                    score.score += 1
                     pg.display.update()
 
         bombs = [bomb for bomb in bombs if bomb is not None]
@@ -191,6 +209,7 @@ def main():
             beam.update(screen)      
         for bomb in bombs:
             bomb.update(screen)
+        score.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
